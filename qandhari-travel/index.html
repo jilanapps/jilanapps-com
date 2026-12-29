@@ -73,6 +73,16 @@ footer a{display:block;margin:7px 0}footer a:hover{color:#fff}
 [dir="rtl"] .heroimg img{border-radius:28px 28px 8px 28px}
 [dir="rtl"] .wa-float{right:auto;left:18px}
 @media(max-width:900px){#langBtn{padding:8px 14px!important}}
+
+/* Durood Pak ticker */
+.durood-ticker{background:linear-gradient(90deg,var(--deep),var(--green) 50%,var(--deep));border-top:2px solid var(--gold);border-bottom:2px solid var(--gold);overflow:hidden;direction:ltr}
+.durood-track{display:flex;width:max-content;animation:durood-scroll 45s linear infinite}
+.durood-ticker:hover .durood-track{animation-play-state:paused}
+.durood-track span{font-family:"Noto Nastaliq Urdu",serif;font-size:20px;line-height:2.3;color:var(--gold2);white-space:nowrap;padding:2px 28px;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.durood-track span i{font-style:normal;color:#fff;opacity:.85;padding:0 6px}
+@keyframes durood-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.durood-track{animation:none}}
+@media (max-width:640px){.durood-track span{font-size:17px}}
 </style></head><body>
 <div class="topbar"><div class="wrap"><span><span data-i18n="top1"><b>Qandhari International Travels &amp; Tours Pvt Ltd</b> · Govt Licence <b>LHR 11752</b> · Aviation — Umrah — Tours</span></span><span><span data-i18n="top2">Last booking date: <b>4 January 2027</b></span></span></div></div>
 <header><div class="wrap nav">
@@ -81,6 +91,8 @@ footer a{display:block;margin:7px 0}footer a:hover{color:#fff}
 <button id="langBtn" type="button" onclick="toggleLang()" aria-label="Switch language / زبان بدلیں" style="border:2px solid var(--green);background:#fff;color:var(--green);padding:10px 18px;border-radius:999px;font:800 15px inherit;cursor:pointer">اردو</button>
 <a class="btn" href="#packages" data-i18n="viewPkg">View Packages</a>
 </div></header>
+<div class="durood-ticker" aria-label="Durood Pak"><div class="durood-track"><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span><span dir="rtl" lang="ar">صَلُّوْا عَلَى الْحَبِيْب صَلَّى اللّٰهُ تَعَالٰى عَلٰى مُحَمَّد <i>✦</i></span></div></div>
+
 
 <div class="hero"><div class="wrap">
 <div>
