@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Qandhari Admin Panel</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,Arial,sans-serif;background:#0b2e25;color:#123}
+.wrap{max-width:760px;margin:0 auto;padding:16px}
+.card{background:#fff;border-radius:16px;padding:18px;margin:14px 0;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+h1{color:#fff;font-size:22px;margin:10px 0 2px}.sub{color:#cfe8dc;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;margin:12px 0 4px}
+input,select{width:100%;padding:12px;border:1px solid #bbb;border-radius:10px;font-size:16px}
+button{background:#0e7a55;color:#fff;border:0;border-radius:10px;padding:12px 16px;font-size:16px;font-weight:700;cursor:pointer}
+button.alt{background:#e8f3ee;color:#0b2e25}button.del{background:#c0392b}button.small{padding:8px 12px;font-size:14px}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.pkg{border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
+.muted{color:#666;font-size:13px}
+.msg{padding:12px;border-radius:10px;background:#fff8e1;margin:10px 0;display:none}
+.hide{display:none}.top{display:flex;justify-content:space-between;align-items:center}
+</style></head><body><div class="wrap">
+<h1>Qandhari International — Admin Panel</h1>
+<div class="sub">Owner login · Packages add / change / delete karein · Tabdeeli website par nazar aayegi</div>
+<div class="msg" id="msg"></div>
+<div class="card" id="loginCard">
+ <h2 style="margin-top:0">Sign In / لاگ ان</h2>
+ <p class="muted" id="loginHint">Owner ka mobile number aur password likhein. Pehli dafa password khud set ho jayega, us ke baad wohi chalega. Signup nahi hai.</p>
+ <label>Mobile Number / موبائل نمبر</label>
+ <input id="num" type="tel" inputmode="numeric" placeholder="03XX-XXXXXXX" autocomplete="username">
+ <label>Password / پاس ورڈ</label>
+ <input id="pw" type="password" placeholder="Password likhein" autocomplete="current-password">
+ <div style="height:14px"></div>
+ <button id="loginBtn" style="width:100%">Sign In Karein</button>
+</div>
+<div id="panel" class="hide">
+ <div class="card">
+  <div class="top"><h2 style="margin:0">Packages / پیکیجز</h2><button class="alt small" onclick="logout()">Logout</button></div>
+  <p class="muted">Har package ki do prices hain: FlyJinnah aur Saudia. Website par dono airlines ke cards bante hain.</p>
+  <div id="list"></div>
+ </div>
+ <div class="card">
+  <h2 style="margin-top:0" id="formTitle">Naya Package Add Karein</h2>
+  <input type="hidden" id="editIdx">
+  <div class="row"><div><label>Package No</label><input id="f_n" type="number" min="1"></div>
+  <div><label>Popular? (POPULAR tag)</label><select id="f_pop"><option value="">Nahi</option><option value="1">Haan</option></select></div></div>
+  <label>Makkah Hotel (name + distance)</label><input id="f_m" placeholder="e.g. Diwan Al Bait (550/600 meters)">
+  <label>Madinah Hotel (name + distance)</label><input id="f_d" placeholder="e.g. Manazil Majad (500/550 meters)">
+  <div class="row"><div><label>Makkah Nights</label><input id="f_mk" type="number" value="12"></div>
+  <div><label>Madinah Nights</label><input id="f_md" type="number" value="8"></div></div>
+  <div class="row"><div><label>FlyJinnah Price (Rs)</label><input id="f_f" type="number" placeholder="262000"></div>
+  <div><label>Saudia Price (Rs)</label><input id="f_s" type="number" placeholder="275000"></div></div>
+  <div style="height:14px"></div>
+  <div class="row"><button onclick="savePkg()">Save Karein</button><button class="alt" onclick="clearForm()">Cancel</button></div>
+ </div>
+ <div class="card"><p class="muted">Save ke baad tabdeeli website par nazar aayegi. Website: jilanapps.com/qandhari</p></div>
+</div>
+</div>
+<script>
+// ===== CONFIG (live par sirf ye badlega) =====
+var MODE="live"; // "preview"=demo localStorage | "live"=Firebase Auth+Firestore
+var OWNER_NUMBER="03154243440"; // live: owner ka mobile number (03xxxxxxxxx), Dr Asif dein ge
+var AUTH_EMAIL="qandhari-owner@jilanapps.com"; // andar ka Firebase Auth account, owner ko nazar nahi aata
+var FB_KEY=""; // live: jilan-chat project ki web apiKey
+var FS="https://firestore.googleapis.com/v1/projects/jilan-chat/databases/(default)/documents";
+var DOC="/qandhariPackages/main";
+var DEFAULTS=[
+{n:1,m:"Arfat Zahbi (Shuttle Service)",d:"Manazil Marjan (Shuttle Service)",f:262000,s:275000,mk:12,md:8},
+{n:2,m:"That Hotel (850/900 meters)",d:"Wahat Al Shark (700/750 meters)",f:284000,s:297000,mk:12,md:8},
+{n:3,m:"Rukun Zawia (800/850 meters)",d:"Wahat Al Shark (700/750 meters)",f:294000,s:307000,mk:12,md:8},
+{n:4,m:"Diwan Al Bait (550/600 meters)",d:"Manazil Majad (500/550 meters)",f:310500,s:323000,pop:1,mk:12,md:8},
+{n:5,m:"Areej Zahbi (450/500 meters)",d:"Burj Mukhtara (350/400 meters)",f:333000,s:346000,mk:12,md:8}];
+var P=[],authTok="";
+function $(i){return document.getElementById(i)}
+function msg(t){var m=$("msg");m.textContent=t;m.style.display="block";setTimeout(function(){m.style.display="none"},4500)}
+function rs(x){return "Rs "+Number(x).toLocaleString("en-US")}
+function norm(p){return String(p||"").replace(/\D/g,"").replace(/^92/,"0")}
+function loadPreview(){try{P=JSON.parse(localStorage.getItem("qandhari-packages-demo"))||JSON.parse(JSON.stringify(DEFAULTS))}catch(e){P=JSON.parse(JSON.stringify(DEFAULTS))}}
+function savePreview(){localStorage.setItem("qandhari-packages-demo",JSON.stringify(P))}
+var API="https://qandhari-admin.jilanapps.workers.dev";
+async function apiLogin(num,pw){var r=await fetch(API+"/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({number:num,password:pw})});
+ var d=await r.json();if(!d.ok)throw new Error(d.error||"login");return d}
+async function fsSave(){var r=await fetch(API+"/packages",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({token:authTok,packages:P})});
+ var d=await r.json();if(!d.ok)throw new Error("Save nahi hua, dobara login karein")}
+async function persist(){if(MODE==="live"){await fsSave()}else{savePreview()}}
+$("loginBtn").onclick=async function(){
+ var num=norm($("num").value),pw=$("pw").value;
+ if(!/^03\d{9}$/.test(num))return msg("Apna sahi mobile number likhein (03 se shuru, 11 number)");
+ if(MODE==="preview"){
+   var savedNum=localStorage.getItem("qandhari-admin-demo-num"),savedPw=localStorage.getItem("qandhari-admin-demo-pw");
+   if(!savedNum){if(pw.length<6)return msg("Password kam az kam 6 harf ka rakhein");
+     localStorage.setItem("qandhari-admin-demo-num",num);localStorage.setItem("qandhari-admin-demo-pw",pw);
+     msg("Preview number + password set ho gaya. Ye sirf demo hai, live password alag hoga.")}
+   else if(num!==savedNum||pw!==savedPw)return msg("Number ya password ghalat hai");
+   loadPreview();enter();return;
+ }
+ if(OWNER_NUMBER&&num!==norm(OWNER_NUMBER))return msg("Ye number owner ka nahi hai");
+ try{var d=await apiLogin(num,pw);
+   authTok=d.token;P=(d.packages&&d.packages.length)?d.packages:JSON.parse(JSON.stringify(DEFAULTS));
+   if(d.first)msg("Password set ho gaya. Ab packages add/change karein.");enter();
+ }catch(e){msg(e.message==="short"?"Password kam az kam 6 harf ka rakhein":"Login nahi hua — number/password check karein")}
+};
+function enter(){$("loginCard").classList.add("hide");$("panel").classList.remove("hide");renderList();clearForm()}
+function logout(){authTok="";$("panel").classList.add("hide");$("loginCard").classList.remove("hide");$("pw").value=""}
+function renderList(){$("list").innerHTML=P.map(function(p,i){
+ return '<div class="pkg"><b>Package No '+p.n+(p.pop?' · POPULAR':'')+'</b><br>Makkah: '+p.m+' ('+(p.mk||12)+' nights)<br>Madinah: '+p.d+' ('+(p.md||8)+' nights)<br>FlyJinnah: <b>'+rs(p.f)+'</b> · Saudia: <b>'+rs(p.s)+'</b>'+
+ '<div class="row" style="margin-top:10px"><button class="alt small" onclick="editPkg('+i+')">Edit / تبدیل</button><button class="del small" onclick="delPkg('+i+')">Delete / حذف</button></div></div>'}).join("")||'<p class="muted">Koi package nahi. Neeche se add karein.</p>'}
+function clearForm(){$("editIdx").value="";$("formTitle").textContent="Naya Package Add Karein";
+ $("f_n").value=(P.length?Math.max.apply(null,P.map(function(p){return p.n}))+1:1);
+ ["f_m","f_d","f_f","f_s"].forEach(function(i){$(i).value=""});$("f_pop").value="";$("f_mk").value=12;$("f_md").value=8}
+function editPkg(i){var p=P[i];$("editIdx").value=i;$("formTitle").textContent="Package No "+p.n+" Edit Karein";
+ $("f_n").value=p.n;$("f_m").value=p.m;$("f_d").value=p.d;$("f_f").value=p.f;$("f_s").value=p.s;
+ $("f_pop").value=p.pop?"1":"";$("f_mk").value=p.mk||12;$("f_md").value=p.md||8;window.scrollTo(0,document.body.scrollHeight)}
+async function delPkg(i){if(!confirm("Package No "+P[i].n+" delete kar dein?"))return;
+ P.splice(i,1);try{await persist();renderList();clearForm();msg("Delete ho gaya")}catch(e){msg(e.message)}}
+async function savePkg(){
+ var p={n:+$("f_n").value,m:$("f_m").value.trim(),d:$("f_d").value.trim(),f:+$("f_f").value,s:+$("f_s").value,mk:+$("f_mk").value||12,md:+$("f_md").value||8};
+ if($("f_pop").value)p.pop=1;
+ if(!p.n||!p.m||!p.d||!p.f||!p.s)return msg("Sab khane bharein: number, dono hotel, dono price");
+ var i=$("editIdx").value;
+ if(i==="")P.push(p);else P[+i]=p;
+ P.sort(function(a,b){return a.n-b.n});
+ try{await persist();renderList();clearForm();msg("Save ho gaya — website par nazar aayega")}catch(e){msg(e.message)}}
+function resetDemo(){localStorage.removeItem("qandhari-packages-demo");loadPreview();renderList();clearForm();msg("Asal packages wapas aa gaye")}
+</script></body></html>

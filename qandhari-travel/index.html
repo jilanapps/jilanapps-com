@@ -196,8 +196,8 @@ var T={"en": {"top1": "<b>Qandhari International Travels &amp; Tours Pvt Ltd</b>
 function tr(x){return LANG==="ur"?x.replace("Shuttle Service","شٹل سروس").replace("meters","میٹر"):x}
 function card(p,air,price){var t=T[LANG];return '<article class="card'+(p.pop?' pop':'')+'">'+(p.pop?'<span class="tag">'+t.popular+'</span>':'')+
 '<div class="pkg">'+t.pkgNo+' '+p.n+' · '+air+'</div><div class="price">'+rs(price)+'</div><div class="per">'+t.sharing+'</div>'+
-'<div class="hotel"><b>'+t.makHotel+'</b><span>'+tr(p.m)+'</span></div>'+
-'<div class="hotel"><b>'+t.madHotel+'</b><span>'+tr(p.d)+'</span></div></article>'}
+'<div class="hotel"><b>'+t.makHotel+' · '+(p.mk||12)+' '+(LANG==="ur"?"راتیں":"nights")+'</b><span>'+tr(p.m)+'</span></div>'+
+'<div class="hotel"><b>'+t.madHotel+' · '+(p.md||8)+' '+(LANG==="ur"?"راتیں":"nights")+'</b><span>'+tr(p.d)+'</span></div></article>'}
 function render(){var t=T[LANG];
 document.getElementById("fly").innerHTML=P.map(function(p){return card(p,"FlyJinnah",p.f)}).join("");
 document.getElementById("saudia").innerHTML=P.map(function(p){return card(p,"Saudia",p.s)}).join("");
@@ -211,6 +211,12 @@ document.getElementById("langBtn").textContent=l==="ur"?"EN":"اردو";
 render()}
 function toggleLang(){setLang(LANG==="ur"?"en":"ur")}
 setLang(LANG);
+// Packages data: preview demo (admin panel se) ya live Firestore; na mile to upar wale asal packages (fallback)
+(function(){fetch("https://qandhari-admin.jilanapps.workers.dev/packages")
+ .then(function(r){if(!r.ok)throw 0;return r.json()})
+ .then(function(data){if(data&&data.length){P=data;render()}})
+ .catch(function(){/* fallback packages pehle se nazar aa rahe hain */});})();
+
 function show(id,btn){document.getElementById("fly").style.display=id==="fly"?"grid":"none";
 document.getElementById("saudia").style.display=id==="saudia"?"grid":"none";
 var b=document.querySelectorAll(".tabs button");for(var i=0;i<b.length;i++)b[i].classList.remove("on");btn.classList.add("on")}
