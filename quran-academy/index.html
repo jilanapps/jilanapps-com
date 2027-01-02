@@ -169,10 +169,10 @@ section{scroll-margin-top:84px}
     </div>
 
     <h2 class="sec">Madni Qaida — Mashq</h2>
-    <p class="sub">Har harf par tap karke mashq karein.</p>
+    <p class="sub">Har harf par click karein — awaz me parh kar bataya jayega.</p>
     <div class="panel">
       <div class="letters" id="mashq"></div>
-      <p class="hint" id="mashqHint">Upar kisi harf ko chunein — us ka naam yahan nazar aayega.</p>
+      <p class="hint" id="mashqHint">Upar kisi harf par click karein, us ki awaz sunai degi. Dobara click karne se awaz ruk jayegi.</p>
     </div>
   </section>
 
@@ -201,15 +201,38 @@ section{scroll-margin-top:84px}
   <a href="#dua"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3.2-7-6-7-9.6C5 8.4 7 6 9.4 6c1.1 0 2 .5 2.6 1.3C12.6 6.5 13.5 6 14.6 6 17 6 19 8.4 19 11.4c0 3.6-3 6.4-7 9.6z"/></svg>Dua</a>
 </nav>
 <script>
-var mashq=[["بَ","Ba Zabar"],["بِ","Ba Zer"],["بُ","Ba Pesh"],["بَا","Ba Alif"],["تَ","Ta Zabar"],["تِ","Ta Zer"],["تُ","Ta Pesh"],["تَا","Ta Alif"],["بً","Do Zabar"],["بٍ","Do Zer"],["بٌ","Do Pesh"],["بّ","Ba Tashdeed"]];
+var mashq=[["بَ","Ba Zabar","ba-zabar"],["بِ","Ba Zer","ba-zer"],["بُ","Ba Pesh","ba-pesh"],["بَا","Ba Alif","ba-alif"],["تَ","Ta Zabar","ta-zabar"],["تِ","Ta Zer","ta-zer"],["تُ","Ta Pesh","ta-pesh"],["تَا","Ta Alif","ta-alif"],["بً","Do Zabar","ba-do-zabar"],["بٍ","Do Zer","ba-do-zer"],["بٌ","Do Pesh","ba-do-pesh"],["بّ","Ba Tashdeed","ba-tashdeed"]];
 var box=document.getElementById('mashq'),hint=document.getElementById('mashqHint');
+var player=new Audio(),playingBtn=null;
+player.preload='auto';
+player.addEventListener('ended',function(){
+  if(playingBtn){playingBtn.classList.remove('sel');playingBtn=null;}
+  hint.textContent='Mashallah! Ab aap bhi awaz ke sath dohrayein, ya koi aur harf click karein.';
+});
+player.addEventListener('error',function(){
+  if(playingBtn){playingBtn.classList.remove('sel');playingBtn=null;}
+  hint.textContent='Awaz load nahi hui — internet check karke dobara click karein.';
+});
 mashq.forEach(function(m){
   var b=document.createElement('button');b.className='letter';b.type='button';
-  b.innerHTML='<span class="ar">'+m[0]+'</span><span class="nm">'+m[1]+'</span>';
+  b.setAttribute('aria-label',m[1]+' sunne ke liye click karein');
+  b.innerHTML='<span class="ar">'+m[0]+'</span><span class="nm">🔊 '+m[1]+'</span>';
   b.addEventListener('click',function(){
+    if(playingBtn===b&&!player.paused){
+      player.pause();player.currentTime=0;
+      b.classList.remove('sel');playingBtn=null;
+      hint.textContent='Awaz ruk gayi. Sunne ke liye harf par dobara click karein.';
+      return;
+    }
     box.querySelectorAll('.letter').forEach(function(x){x.classList.remove('sel')});
-    b.classList.add('sel');
-    hint.textContent='Aap ne chuna: '+m[1]+' — is harf ko ustad ke sath dohrayein.';
+    b.classList.add('sel');playingBtn=b;
+    hint.textContent='🔊 Suniye: '+m[1]+' — awaz ke sath dohrayein.';
+    player.src='audio/'+m[2]+'.mp3';
+    var p=player.play();
+    if(p&&p.catch){p.catch(function(){
+      b.classList.remove('sel');playingBtn=null;
+      hint.textContent='Awaz nahi chali — dobara click karein.';
+    });}
   });
   box.appendChild(b);
 });
