@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Quran Academy — Demo App</title>
+<meta name="description" content="Premium Online Quran Academy demo app — Noorani Qaida, Nazra Quran, Hifz, Tajweed lessons and masnoon duas.">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#fdfbf3,#eef7ee 55%,#e3f2e6);color:#17301f;min-height:100vh}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 96px}
+.hero{background:linear-gradient(150deg,#ffffff,#f3faf0);border:2px solid #c9a227;border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 14px 34px rgba(20,80,40,.14)}
+.moon{font-size:44px}
+.hero h1{font-size:28px;color:#0d5c33;letter-spacing:.3px;margin:6px 0 2px}
+.hero .ur{font-size:20px;color:#8a6d14;font-weight:700}
+.hero p{color:#4a6353;font-size:14px;margin-top:8px;line-height:1.55}
+.badge{display:inline-block;background:#0d5c33;color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:5px 14px;border-radius:99px;margin-top:12px}
+h2{font-size:19px;color:#0d5c33;margin:24px 2px 12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#fff;border:1px solid #dfeadd;border-radius:20px;padding:18px 14px;box-shadow:0 6px 18px rgba(20,80,40,.07)}
+.card .ic{font-size:30px}
+.card h3{font-size:16px;margin:8px 0 4px;color:#17301f}
+.card p{font-size:12.5px;color:#5a7263;line-height:1.5}
+.card .tag{display:inline-block;margin-top:10px;background:#eef7ee;color:#0d5c33;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
+.lesson{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #dfeadd;border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(20,80,40,.05)}
+.num{flex:0 0 42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#0d5c33,#1a8a4c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
+.lesson h3{font-size:15.5px}
+.lesson p{font-size:12.5px;color:#5a7263;margin-top:2px;line-height:1.45}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.letter{background:#fff;border:1px solid #e6dfc4;border-radius:16px;text-align:center;padding:14px 4px 10px;box-shadow:0 4px 12px rgba(140,110,20,.07)}
+.letter .ar{font-size:34px;color:#0d5c33;line-height:1.2}
+.letter .nm{font-size:11px;color:#8a6d14;font-weight:700;margin-top:2px}
+.dua{background:#fff;border:1px solid #dfeadd;border-left:5px solid #c9a227;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 6px 18px rgba(20,80,40,.06)}
+.dua h3{font-size:15px;color:#0d5c33}
+.dua .ar{font-size:23px;line-height:1.9;text-align:right;color:#17301f;margin:8px 0}
+.dua p{font-size:13.5px;color:#4a6353;line-height:1.6}
+.dua .ref{font-size:11.5px;color:#8a6d14;font-weight:700;margin-top:8px}
+.cta{display:block;text-align:center;background:linear-gradient(145deg,#0d5c33,#1a8a4c);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px;border-radius:18px;margin-top:22px;box-shadow:0 10px 24px rgba(13,92,51,.3)}
+.foot{text-align:center;color:#7d9384;font-size:12px;margin-top:18px;line-height:1.6}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(448px,calc(100% - 24px));background:#fff;border:1px solid #dfeadd;border-radius:20px;display:flex;box-shadow:0 12px 30px rgba(20,80,40,.18);overflow:hidden}
+.tabs a{flex:1;text-align:center;padding:11px 2px 9px;text-decoration:none;color:#5a7263;font-size:11px;font-weight:700}
+.tabs a span{display:block;font-size:19px;margin-bottom:2px}
+.tabs a.on{color:#0d5c33;background:#eef7ee}
+section{scroll-margin-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero" id="home">
+    <div class="moon">🌙</div>
+    <h1>Online Quran Academy</h1>
+    <div class="ur" dir="rtl">آن لائن قرآن اکیڈمی</div>
+    <p>Ghar bethe Quran seekhein — Noorani Qaida se Hifz tak, bachon aur baron ke liye asan online lessons.</p>
+    <span class="badge">DEMO APP</span>
+  </div>
+
+  <h2>📚 Courses</h2>
+  <div class="grid">
+    <div class="card"><div class="ic">🔤</div><h3>Noorani Qaida</h3><p>Huroof ki pehchan aur sahi talafuz se shuruaat.</p><span class="tag">Beginner</span></div>
+    <div class="card"><div class="ic">📖</div><h3>Nazra Quran</h3><p>Dekh kar Quran parhna, rozana sabaq ke sath.</p><span class="tag">All Ages</span></div>
+    <div class="card"><div class="ic">🧠</div><h3>Hifz-e-Quran</h3><p>Sabaq, sabqi aur manzil ke nizam se hifz.</p><span class="tag">Kids &amp; Adults</span></div>
+    <div class="card"><div class="ic">🎙️</div><h3>Tajweed</h3><p>Makharij aur tajweed ke qawaid asan Urdu me.</p><span class="tag">Advanced</span></div>
+    <div class="card"><div class="ic">🤲</div><h3>Masnoon Duain</h3><p>Rozana ki duain tarjume ke sath yaad karein.</p><span class="tag">Daily</span></div>
+    <div class="card"><div class="ic">🕌</div><h3>Namaz Course</h3><p>Namaz ka tareeqa aur us ki duain step by step.</p><span class="tag">Basic</span></div>
+  </div>
+
+  <h2 id="lessons">🎓 Lessons</h2>
+  <div class="lesson"><div class="num">1</div><div><h3>Huroof-e-Tahajji</h3><p>Alif se Ya tak har harf ki pehchan aur awaz.</p></div></div>
+  <div class="lesson"><div class="num">2</div><div><h3>Murakkabat</h3><p>Do huroof ko jod kar parhna seekhein.</p></div></div>
+  <div class="lesson"><div class="num">3</div><div><h3>Harakat — Zabar, Zer, Pesh</h3><p>Harakat ke sath sahi parhai ki mashq.</p></div></div>
+  <div class="lesson"><div class="num">4</div><div><h3>Tanween aur Jazm</h3><p>Do zabar, do zer, do pesh aur sukoon ki pehchan.</p></div></div>
+  <div class="lesson"><div class="num">5</div><div><h3>Madd ke Huroof</h3><p>Alif, Wao, Ya ko lamba parhne ka tareeqa.</p></div></div>
+  <div class="lesson"><div class="num">6</div><div><h3>Nazra Shuruaat</h3><p>Qaida mukammal karne ke baad Para 1 se nazra.</p></div></div>
+
+  <h2 id="qaida">🔤 Noorani Qaida — Huroof</h2>
+  <div class="letters">
+    <div class="letter"><div class="ar">ا</div><div class="nm">Alif</div></div>
+    <div class="letter"><div class="ar">ب</div><div class="nm">Ba</div></div>
+    <div class="letter"><div class="ar">ت</div><div class="nm">Ta</div></div>
+    <div class="letter"><div class="ar">ث</div><div class="nm">Sa</div></div>
+    <div class="letter"><div class="ar">ج</div><div class="nm">Jeem</div></div>
+    <div class="letter"><div class="ar">ح</div><div class="nm">Ha</div></div>
+    <div class="letter"><div class="ar">خ</div><div class="nm">Kha</div></div>
+    <div class="letter"><div class="ar">د</div><div class="nm">Daal</div></div>
+    <div class="letter"><div class="ar">ذ</div><div class="nm">Zaal</div></div>
+    <div class="letter"><div class="ar">ر</div><div class="nm">Ra</div></div>
+    <div class="letter"><div class="ar">ز</div><div class="nm">Za</div></div>
+    <div class="letter"><div class="ar">س</div><div class="nm">Seen</div></div>
+    <div class="letter"><div class="ar">ش</div><div class="nm">Sheen</div></div>
+    <div class="letter"><div class="ar">ص</div><div class="nm">Suaad</div></div>
+    <div class="letter"><div class="ar">ض</div><div class="nm">Zuaad</div></div>
+    <div class="letter"><div class="ar">ط</div><div class="nm">Toa</div></div>
+    <div class="letter"><div class="ar">ظ</div><div class="nm">Zoa</div></div>
+    <div class="letter"><div class="ar">ع</div><div class="nm">Ain</div></div>
+    <div class="letter"><div class="ar">غ</div><div class="nm">Ghain</div></div>
+    <div class="letter"><div class="ar">ف</div><div class="nm">Fa</div></div>
+    <div class="letter"><div class="ar">ق</div><div class="nm">Qaaf</div></div>
+    <div class="letter"><div class="ar">ک</div><div class="nm">Kaaf</div></div>
+    <div class="letter"><div class="ar">ل</div><div class="nm">Laam</div></div>
+    <div class="letter"><div class="ar">م</div><div class="nm">Meem</div></div>
+    <div class="letter"><div class="ar">ن</div><div class="nm">Noon</div></div>
+    <div class="letter"><div class="ar">و</div><div class="nm">Wao</div></div>
+    <div class="letter"><div class="ar">ہ</div><div class="nm">Ha</div></div>
+    <div class="letter"><div class="ar">ء</div><div class="nm">Hamza</div></div>
+    <div class="letter"><div class="ar">ی</div><div class="nm">Ya</div></div>
+  </div>
+
+  <h2 id="dua">🤲 Masnoon Duain</h2>
+  <div class="dua">
+    <h3>Ilm me Izafe ki Dua</h3>
+    <div class="ar" dir="rtl">رَّبِّ زِدْنِي عِلْمًا</div>
+    <p>Aye mere Rab! Mere ilm me izafa farma.</p>
+    <div class="ref">Surah Ta-Ha, Ayat 114</div>
+  </div>
+  <div class="dua">
+    <h3>Walidain ke Liye Dua</h3>
+    <div class="ar" dir="rtl">رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</div>
+    <p>Aye mere Rab! Mere walidain par raham farma, jese unho ne bachpan me mujhe pala.</p>
+    <div class="ref">Surah Bani Israil, Ayat 24</div>
+  </div>
+  <div class="dua">
+    <h3>Subah Sham Hifazat ki Dua</h3>
+    <div class="ar" dir="rtl">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div>
+    <p>Allah ke naam se, jis ke naam ke sath zameen aur aasman ki koi cheez nuqsan nahi de sakti, aur Woh sunne wala, janne wala hai.</p>
+    <div class="ref">Sunan Abi Dawood, Hadees 5088</div>
+  </div>
+
+  <a class="cta" href="https://wa.me/923007379385?text=Assalam-o-Alaikum%2C%20Online%20Quran%20Academy%20demo%20app%20ke%20bare%20me%20maloomat%20chahiye.">📲 WhatsApp par Admission Lein</a>
+  <div class="foot">Ye demo app hai — asal academy ka naam, courses aur fees aap ke mutabiq lag jayengi.<br>Developed by Jilan Apps Official · jilanapps.com</div>
+</div>
+
+<nav class="tabs">
+  <a href="#home" class="on"><span>🏠</span>Home</a>
+  <a href="#lessons"><span>🎓</span>Lessons</a>
+  <a href="#qaida"><span>🔤</span>Qaida</a>
+  <a href="#dua"><span>🤲</span>Dua</a>
+</nav>
+<script>
+document.querySelectorAll('.tabs a').forEach(function(a){
+  a.addEventListener('click',function(){
+    document.querySelectorAll('.tabs a').forEach(function(x){x.classList.remove('on')});
+    a.classList.add('on');
+  });
+});
+</script>
+</body>
+</html>
