@@ -6,133 +6,213 @@
 <title>Online Quran Academy — Demo App</title>
 <meta name="description" content="Premium Online Quran Academy demo app — Madni Qaida, Nazra Quran, Hifz, Tajweed lessons and masnoon duas.">
 <style>
+:root{--green:#0b5d34;--green2:#128a4c;--deep:#073d22;--gold:#c9a227;--gold2:#e7c65a;--ink:#14261b;--muted:#5b7264;--line:#e2ead9;--bg:#f7f5ec;--card:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:linear-gradient(160deg,#fdfbf3,#eef7ee 55%,#e3f2e6);color:#17301f;min-height:100vh}
-.wrap{max-width:480px;margin:0 auto;padding:18px 16px 96px}
-.hero{background:linear-gradient(150deg,#ffffff,#f3faf0);border:2px solid #c9a227;border-radius:26px;padding:26px 20px;text-align:center;box-shadow:0 14px 34px rgba(20,80,40,.14)}
-.moon{font-size:44px}
-.hero h1{font-size:28px;color:#0d5c33;letter-spacing:.3px;margin:6px 0 2px}
-.hero .ur{font-size:20px;color:#8a6d14;font-weight:700}
-.hero p{color:#4a6353;font-size:14px;margin-top:8px;line-height:1.55}
-.badge{display:inline-block;background:#0d5c33;color:#fff;font-size:11px;font-weight:800;letter-spacing:1.5px;padding:5px 14px;border-radius:99px;margin-top:12px}
-h2{font-size:19px;color:#0d5c33;margin:24px 2px 12px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border:1px solid #dfeadd;border-radius:20px;padding:18px 14px;box-shadow:0 6px 18px rgba(20,80,40,.07)}
-.card .ic{font-size:30px}
-.card h3{font-size:16px;margin:8px 0 4px;color:#17301f}
-.card p{font-size:12.5px;color:#5a7263;line-height:1.5}
-.card .tag{display:inline-block;margin-top:10px;background:#eef7ee;color:#0d5c33;font-size:11px;font-weight:700;padding:4px 10px;border-radius:99px}
-.lesson{display:flex;gap:14px;align-items:center;background:#fff;border:1px solid #dfeadd;border-radius:18px;padding:14px 16px;margin-bottom:10px;box-shadow:0 4px 14px rgba(20,80,40,.05)}
-.num{flex:0 0 42px;height:42px;border-radius:50%;background:linear-gradient(145deg,#0d5c33,#1a8a4c);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px}
-.lesson h3{font-size:15.5px}
-.lesson p{font-size:12.5px;color:#5a7263;margin-top:2px;line-height:1.45}
-.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.letter{background:#fff;border:1px solid #e6dfc4;border-radius:16px;text-align:center;padding:14px 4px 10px;box-shadow:0 4px 12px rgba(140,110,20,.07)}
-.letter .ar{font-size:34px;color:#0d5c33;line-height:1.2}
-.letter .nm{font-size:11px;color:#8a6d14;font-weight:700;margin-top:2px}
-.dua{background:#fff;border:1px solid #dfeadd;border-left:5px solid #c9a227;border-radius:18px;padding:18px;margin-bottom:12px;box-shadow:0 6px 18px rgba(20,80,40,.06)}
-.dua h3{font-size:15px;color:#0d5c33}
-.dua .ar{font-size:23px;line-height:1.9;text-align:right;color:#17301f;margin:8px 0}
-.dua p{font-size:13.5px;color:#4a6353;line-height:1.6}
-.dua .ref{font-size:11.5px;color:#8a6d14;font-weight:700;margin-top:8px}
-.cta{display:block;text-align:center;background:linear-gradient(145deg,#0d5c33,#1a8a4c);color:#fff;text-decoration:none;font-weight:800;font-size:16px;padding:16px;border-radius:18px;margin-top:22px;box-shadow:0 10px 24px rgba(13,92,51,.3)}
-.foot{text-align:center;color:#7d9384;font-size:12px;margin-top:18px;line-height:1.6}
-.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;width:min(448px,calc(100% - 24px));background:#fff;border:1px solid #dfeadd;border-radius:20px;display:flex;box-shadow:0 12px 30px rgba(20,80,40,.18);overflow:hidden}
-.tabs a{flex:1;text-align:center;padding:11px 2px 9px;text-decoration:none;color:#5a7263;font-size:11px;font-weight:700}
-.tabs a span{display:block;font-size:19px;margin-bottom:2px}
-.tabs a.on{color:#0d5c33;background:#eef7ee}
-section{scroll-margin-top:16px}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;font-family:Inter,system-ui,'Segoe UI',Roboto,sans-serif;background:radial-gradient(900px 500px at 85% -5%,#e9f4df,transparent 60%),radial-gradient(700px 420px at -10% 20%,#f3e9c8,transparent 55%),var(--bg);color:var(--ink);min-height:100vh}
+a{-webkit-tap-highlight-color:transparent}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px);background:rgba(255,255,255,.82);border-bottom:1px solid rgba(201,162,39,.35)}
+.topin{max-width:1080px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,var(--green),var(--deep));display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(11,93,52,.28);flex:0 0 44px}
+.logo svg{width:26px;height:26px}
+.brand{min-width:0}.brand b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px;letter-spacing:.2px;color:var(--deep)}
+.brand span{font-size:11.5px;color:var(--muted);font-weight:600}
+.top .sp{flex:1}
+.pill{font-size:10.5px;font-weight:800;letter-spacing:1.6px;color:#fff;background:linear-gradient(145deg,var(--gold),#a8841a);padding:6px 12px;border-radius:99px}
+.wrap{max-width:1080px;margin:0 auto;padding:22px 18px 110px}
+.hero{position:relative;overflow:hidden;border-radius:30px;padding:44px 34px;color:#fff;background:linear-gradient(135deg,#0d6b3c,#073d22 62%,#052e19);box-shadow:0 24px 50px rgba(7,61,34,.28)}
+.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(420px 260px at 88% 0%,rgba(231,198,90,.35),transparent 65%),repeating-linear-gradient(45deg,rgba(255,255,255,.035) 0 2px,transparent 2px 18px)}
+.hero>*{position:relative}
+.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.4px;color:var(--gold2)}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;margin:10px 0 6px;font-weight:850}
+.hero .ur{font-size:clamp(20px,3vw,27px);color:#f2df9e;font-weight:700}
+.hero p{max-width:560px;color:#dcefe0;font-size:15.5px;line-height:1.65;margin-top:14px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:800;font-size:15px;padding:14px 22px;border-radius:16px}
+.btn.gold{background:linear-gradient(145deg,var(--gold2),var(--gold));color:#2c2103;box-shadow:0 12px 26px rgba(201,162,39,.35)}
+.btn.ghost{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:18px;padding:15px;text-align:center}
+.stat b{display:block;font-size:21px;color:#fff}
+.stat span{font-size:11.5px;color:#cfe5d4;font-weight:600}
+h2.sec{font-size:clamp(21px,3vw,27px);color:var(--deep);margin:40px 0 6px;font-weight:850}
+.sub{color:var(--muted);font-size:14px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 10px 28px rgba(20,80,40,.07);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);box-shadow:0 18px 36px rgba(20,80,40,.12)}
+.card.feature{border:2px solid var(--gold);background:linear-gradient(160deg,#fff,#fdf7df)}
+.ic{width:52px;height:52px;border-radius:17px;background:linear-gradient(145deg,#eef7ee,#dcefe0);display:flex;align-items:center;justify-content:center;margin-bottom:15px}
+.ic svg{width:27px;height:27px;stroke:var(--green)}
+.card h3{font-size:18px;color:var(--deep)}
+.card p{font-size:13.5px;color:var(--muted);line-height:1.6;margin-top:7px}
+.tag{display:inline-block;margin-top:14px;background:#eef7ee;color:var(--green);font-size:11px;font-weight:800;letter-spacing:.4px;padding:5px 11px;border-radius:99px}
+.feature .tag{background:#f7ecc4;color:#7a5f0c}
+.lessons{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:13px}
+.lesson{display:flex;gap:15px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:20px;padding:17px 18px;box-shadow:0 6px 18px rgba(20,80,40,.05)}
+.num{flex:0 0 46px;height:46px;border-radius:15px;background:linear-gradient(145deg,var(--green2),var(--deep));color:#fff;font-weight:850;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 8px 18px rgba(11,93,52,.25)}
+.lesson h3{font-size:15.5px;color:var(--deep)}
+.lesson p{font-size:12.8px;color:var(--muted);margin-top:3px;line-height:1.5}
+.panel{background:#fff;border:1px solid var(--line);border-radius:26px;padding:26px;box-shadow:0 12px 30px rgba(20,80,40,.07)}
+.panel .ar-big{font-size:clamp(24px,4vw,34px);color:var(--green);font-weight:700}
+.panel p{color:var(--muted);font-size:14px;line-height:1.7;margin-top:10px;max-width:760px}
+.letters{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:18px}
+.letter{background:linear-gradient(165deg,#fff,#fbf7e8);border:1.5px solid #eadfae;border-radius:19px;text-align:center;padding:17px 6px 13px;cursor:pointer;transition:.15s;font-family:inherit}
+.letter:hover{border-color:var(--gold)}
+.letter.sel{background:linear-gradient(160deg,var(--green),var(--deep));border-color:var(--green)}
+.letter .ar{font-size:36px;color:var(--green);line-height:1.25;display:block}
+.letter .nm{font-size:11.5px;color:#8a6d14;font-weight:800;margin-top:3px;display:block}
+.letter.sel .ar,.letter.sel .nm{color:#fff}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px}
+.duas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:16px}
+.dua{background:#fff;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:24px;padding:24px;box-shadow:0 10px 26px rgba(20,80,40,.07)}
+.dua h3{font-size:16px;color:var(--deep)}
+.dua .ar{font-size:24px;line-height:1.95;text-align:right;color:var(--ink);margin:14px 0}
+.dua p{font-size:13.8px;color:var(--muted);line-height:1.65}
+.dua .ref{display:inline-block;margin-top:13px;background:#f7ecc4;color:#7a5f0c;font-size:11.5px;font-weight:800;padding:5px 11px;border-radius:99px}
+.cta{margin-top:42px;border-radius:28px;padding:36px 30px;text-align:center;color:#fff;background:linear-gradient(135deg,#0d6b3c,#052e19);box-shadow:0 22px 44px rgba(7,61,34,.26)}
+.cta h2{font-size:clamp(22px,3.4vw,30px)}
+.cta p{color:#dcefe0;font-size:14.5px;margin:10px auto 22px;max-width:520px;line-height:1.65}
+.foot{text-align:center;color:#84998a;font-size:12.5px;margin-top:26px;line-height:1.75}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:14px;z-index:20;width:min(520px,calc(100% - 24px));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;display:flex;box-shadow:0 16px 36px rgba(20,80,40,.2);overflow:hidden}
+.tabs a{flex:1;text-align:center;padding:10px 2px 9px;text-decoration:none;color:var(--muted);font-size:11px;font-weight:800}
+.tabs a svg{display:block;width:21px;height:21px;margin:0 auto 3px;stroke:currentColor}
+.tabs a.on{color:var(--green);background:#eef7ee}
+section{scroll-margin-top:84px}
+@media(max-width:640px){.hero{padding:32px 22px}.stats{grid-template-columns:1fr 1fr}.wrap{padding:16px 14px 110px}.panel{padding:20px}}
 </style>
 </head>
 <body>
+<header class="top"><div class="topin">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#e7c65a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-1.8-1.5-4.2-2-7-2v14c2.8 0 5.2.5 7 2 1.8-1.5 4.2-2 7-2V3c-2.8 0-5.2.5-7 2z"/><path d="M12 5v14"/></svg></div>
+  <div class="brand"><b>Online Quran Academy</b><span>Madni Qaida · Nazra · Hifz · Tajweed</span></div>
+  <div class="sp"></div><span class="pill">DEMO APP</span>
+</div></header>
+
 <div class="wrap">
-  <div class="hero" id="home">
-    <div class="moon">🌙</div>
+  <section class="hero" id="home">
+    <div class="eyebrow">LEARN QURAN ONLINE</div>
     <h1>Online Quran Academy</h1>
     <div class="ur" dir="rtl">آن لائن قرآن اکیڈمی</div>
-    <p>Ghar bethe Quran seekhein — Madni Qaida se Hifz tak, bachon aur baron ke liye asan online lessons.</p>
-    <span class="badge">DEMO APP</span>
-  </div>
+    <p>Ghar bethe Quran seekhein — Madni Qaida se Hifz tak, bachon aur baron ke liye asan, step by step online lessons, tajweed ke sath.</p>
+    <div class="btns">
+      <a class="btn gold" href="#madni">Madni Qaida Shuru Karein</a>
+      <a class="btn ghost" href="#courses">Courses Dekhein</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>6</b><span>Courses</span></div>
+      <div class="stat"><b>8</b><span>Madni Qaida Lessons</span></div>
+      <div class="stat"><b>100%</b><span>Online Classes</span></div>
+      <div class="stat"><b>All Ages</b><span>Kids &amp; Adults</span></div>
+    </div>
+  </section>
 
-  <h2>📚 Courses</h2>
-  <div class="card" style="margin-bottom:12px;border:2px solid #c9a227"><div class="ic">📗</div><h3>Madni Qaida</h3><p>Dawat-e-Islami ke Madni Qaida se tajweed ke sath Quran parhne ki bunyad — huroof, harakat aur mashq step by step.</p><span class="tag">Beginner · Tajweed</span></div>
-  <div class="grid">
-    <div class="card"><div class="ic">📖</div><h3>Nazra Quran</h3><p>Dekh kar Quran parhna, rozana sabaq ke sath.</p><span class="tag">All Ages</span></div>
-    <div class="card"><div class="ic">🧠</div><h3>Hifz-e-Quran</h3><p>Sabaq, sabqi aur manzil ke nizam se hifz.</p><span class="tag">Kids &amp; Adults</span></div>
-    <div class="card"><div class="ic">🎙️</div><h3>Tajweed</h3><p>Makharij aur tajweed ke qawaid asan Urdu me.</p><span class="tag">Advanced</span></div>
-    <div class="card"><div class="ic">🤲</div><h3>Masnoon Duain</h3><p>Rozana ki duain tarjume ke sath yaad karein.</p><span class="tag">Daily</span></div>
-    <div class="card"><div class="ic">🕌</div><h3>Namaz Course</h3><p>Namaz ka tareeqa aur us ki duain step by step.</p><span class="tag">Basic</span></div>
-  </div>
+  <section id="courses">
+    <h2 class="sec">Courses</h2>
+    <p class="sub">Har level ke liye mukammal course — bunyad se hifz tak.</p>
+    <div class="grid">
+      <div class="card feature">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-1.8-1.5-4.2-2-7-2v14c2.8 0 5.2.5 7 2 1.8-1.5 4.2-2 7-2V3c-2.8 0-5.2.5-7 2z"/><path d="M12 5v14"/></svg></div>
+        <h3>Madni Qaida</h3><p>Dawat-e-Islami ke Madni Qaida se tajweed ke sath Quran parhne ki bunyad — huroof, harakat aur mashq step by step.</p><span class="tag">BEGINNER · TAJWEED</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg></div>
+        <h3>Nazra Quran</h3><p>Dekh kar Quran parhna, rozana sabaq aur durust talafuz ke sath.</p><span class="tag">ALL AGES</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 4.6L19 8.3l-3.5 3.4.8 4.9L12 14.3l-4.3 2.3.8-4.9L5 8.3l4.8-.7z"/></svg></div>
+        <h3>Hifz-e-Quran</h3><p>Sabaq, sabqi aur manzil ke munazzam nizam se Quran hifz karein.</p><span class="tag">KIDS &amp; ADULTS</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
+        <h3>Tajweed</h3><p>Makharij aur tajweed ke qawaid asan Urdu me, mashq ke sath.</p><span class="tag">ADVANCED</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3.2-7-6-7-9.6C5 8.4 7 6 9.4 6c1.1 0 2 .5 2.6 1.3C12.6 6.5 13.5 6 14.6 6 17 6 19 8.4 19 11.4c0 3.6-3 6.4-7 9.6z"/></svg></div>
+        <h3>Masnoon Duain</h3><p>Rozana ki duain Arabic, tarjume aur hawale ke sath yaad karein.</p><span class="tag">DAILY</span>
+      </div>
+      <div class="card">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10"/><path d="M2 21h20M12 3v2M9 21v-4a3 3 0 0 1 6 0v4"/></svg></div>
+        <h3>Namaz Course</h3><p>Namaz ka mukammal tareeqa aur us ki duain step by step.</p><span class="tag">BASIC</span>
+      </div>
+    </div>
+  </section>
 
-  <h2 id="lessons">🎓 Lessons</h2>
-  <div class="lesson"><div class="num">1</div><div><h3>Huroof-e-Tahajji</h3><p>Alif se Ya tak har harf ki pehchan aur awaz.</p></div></div>
-  <div class="lesson"><div class="num">2</div><div><h3>Murakkabat</h3><p>Do huroof ko jod kar parhna seekhein.</p></div></div>
-  <div class="lesson"><div class="num">3</div><div><h3>Harakat — Zabar, Zer, Pesh</h3><p>Harakat ke sath sahi parhai ki mashq.</p></div></div>
-  <div class="lesson"><div class="num">4</div><div><h3>Tanween aur Jazm</h3><p>Do zabar, do zer, do pesh aur sukoon ki pehchan.</p></div></div>
-  <div class="lesson"><div class="num">5</div><div><h3>Madd ke Huroof</h3><p>Alif, Wao, Ya ko lamba parhne ka tareeqa.</p></div></div>
-  <div class="lesson"><div class="num">6</div><div><h3>Nazra Shuruaat</h3><p>Qaida mukammal karne ke baad Para 1 se nazra.</p></div></div>
+  <section id="lessons">
+    <h2 class="sec">Lessons</h2>
+    <p class="sub">Bunyadi sabaq se nazra tak ka safar.</p>
+    <div class="lessons">
+      <div class="lesson"><div class="num">1</div><div><h3>Huroof-e-Tahajji</h3><p>Alif se Ya tak har harf ki pehchan aur awaz.</p></div></div>
+      <div class="lesson"><div class="num">2</div><div><h3>Murakkabat</h3><p>Do huroof ko jod kar parhna seekhein.</p></div></div>
+      <div class="lesson"><div class="num">3</div><div><h3>Harakat — Zabar, Zer, Pesh</h3><p>Harakat ke sath sahi parhai ki mashq.</p></div></div>
+      <div class="lesson"><div class="num">4</div><div><h3>Tanween aur Jazm</h3><p>Do zabar, do zer, do pesh aur sukoon ki pehchan.</p></div></div>
+      <div class="lesson"><div class="num">5</div><div><h3>Madd ke Huroof</h3><p>Alif, Wao, Ya ko lamba parhne ka tareeqa.</p></div></div>
+      <div class="lesson"><div class="num">6</div><div><h3>Nazra Shuruaat</h3><p>Qaida mukammal karne ke baad Para 1 se nazra.</p></div></div>
+    </div>
+  </section>
 
-  <h2 id="madni">📗 Madni Qaida</h2>
-  <div class="dua" style="border-left-color:#0d5c33">
-    <h3>مدنی قاعدہ — Tajweed ke Sath Quran Seekhein</h3>
-    <p style="margin-top:6px">Madni Qaida bachon ko huroof ki sahi pehchan, makharij aur tajweed ke bunyadi qawaid sikhata hai, taake Quran-e-Pak durust parhna asan ho jaye. Neeche demo lessons aur mashq di gayi hai — poora Madni Qaida asal app me sabaq dar sabaq shamil hoga.</p>
-  </div>
-  <div class="lesson"><div class="num">1</div><div><h3>Huroof-e-Mufradat</h3><p>Alif se Ya tak har harf ki pehchan aur sahi awaz.</p></div></div>
-  <div class="lesson"><div class="num">2</div><div><h3>Murakkabat</h3><p>Jude hue huroof ko pehchanna aur jod kar parhna.</p></div></div>
-  <div class="lesson"><div class="num">3</div><div><h3>Harakat</h3><p>Zabar, Zer aur Pesh ke sath parhai ki mashq.</p></div></div>
-  <div class="lesson"><div class="num">4</div><div><h3>Tanween</h3><p>Do Zabar, Do Zer aur Do Pesh ki pehchan aur awaz.</p></div></div>
-  <div class="lesson"><div class="num">5</div><div><h3>Huroof-e-Maddah</h3><p>Alif, Wao aur Ya ko ek alif ki miqdar lamba parhna.</p></div></div>
-  <div class="lesson"><div class="num">6</div><div><h3>Jazm aur Tashdeed</h3><p>Sukoon aur shaddah wale huroof durust parhne ki mashq.</p></div></div>
-  <div class="lesson"><div class="num">7</div><div><h3>Tajweed ke Qawaid</h3><p>Noon Sakin, Tanween, Ghunna aur madd ke asan qawaid.</p></div></div>
-  <div class="lesson"><div class="num">8</div><div><h3>Mashq aur Nazra Tayyari</h3><p>Qaida mukammal karke Quran-e-Pak nazra parhne ki tayyari.</p></div></div>
+  <section id="madni">
+    <h2 class="sec">Madni Qaida</h2>
+    <p class="sub">Tajweed ke sath Quran seekhne ki mazboot bunyad.</p>
+    <div class="panel">
+      <div class="ar-big" dir="rtl">مدنی قاعدہ</div>
+      <p>Madni Qaida bachon ko huroof ki sahi pehchan, makharij aur tajweed ke bunyadi qawaid sikhata hai, taake Quran-e-Pak durust parhna asan ho jaye. Neeche demo lessons aur mashq di gayi hai — poora Madni Qaida asal app me sabaq dar sabaq shamil hoga.</p>
+    </div>
+    <div class="lessons" style="margin-top:16px">
+      <div class="lesson"><div class="num">1</div><div><h3>Huroof-e-Mufradat</h3><p>Alif se Ya tak har harf ki pehchan aur sahi awaz.</p></div></div>
+      <div class="lesson"><div class="num">2</div><div><h3>Murakkabat</h3><p>Jude hue huroof ko pehchanna aur jod kar parhna.</p></div></div>
+      <div class="lesson"><div class="num">3</div><div><h3>Harakat</h3><p>Zabar, Zer aur Pesh ke sath parhai ki mashq.</p></div></div>
+      <div class="lesson"><div class="num">4</div><div><h3>Tanween</h3><p>Do Zabar, Do Zer aur Do Pesh ki pehchan aur awaz.</p></div></div>
+      <div class="lesson"><div class="num">5</div><div><h3>Huroof-e-Maddah</h3><p>Alif, Wao aur Ya ko ek alif ki miqdar lamba parhna.</p></div></div>
+      <div class="lesson"><div class="num">6</div><div><h3>Jazm aur Tashdeed</h3><p>Sukoon aur shaddah wale huroof durust parhne ki mashq.</p></div></div>
+      <div class="lesson"><div class="num">7</div><div><h3>Tajweed ke Qawaid</h3><p>Noon Sakin, Tanween, Ghunna aur madd ke asan qawaid.</p></div></div>
+      <div class="lesson"><div class="num">8</div><div><h3>Mashq aur Nazra Tayyari</h3><p>Qaida mukammal karke Quran-e-Pak nazra parhne ki tayyari.</p></div></div>
+    </div>
 
-  <h2>✏️ Madni Qaida — Mashq (Demo)</h2>
-  <div class="letters">
-    <div class="letter"><div class="ar">بَ</div><div class="nm">Ba Zabar</div></div>
-    <div class="letter"><div class="ar">بِ</div><div class="nm">Ba Zer</div></div>
-    <div class="letter"><div class="ar">بُ</div><div class="nm">Ba Pesh</div></div>
-    <div class="letter"><div class="ar">بَا</div><div class="nm">Ba Alif</div></div>
-    <div class="letter"><div class="ar">تَ</div><div class="nm">Ta Zabar</div></div>
-    <div class="letter"><div class="ar">تِ</div><div class="nm">Ta Zer</div></div>
-    <div class="letter"><div class="ar">تُ</div><div class="nm">Ta Pesh</div></div>
-    <div class="letter"><div class="ar">تَا</div><div class="nm">Ta Alif</div></div>
-    <div class="letter"><div class="ar">بً</div><div class="nm">Do Zabar</div></div>
-    <div class="letter"><div class="ar">بٍ</div><div class="nm">Do Zer</div></div>
-    <div class="letter"><div class="ar">بٌ</div><div class="nm">Do Pesh</div></div>
-    <div class="letter"><div class="ar">بّ</div><div class="nm">Ba Tashdeed</div></div>
-  </div>
+    <h2 class="sec">Madni Qaida — Mashq</h2>
+    <p class="sub">Har harf par tap karke mashq karein.</p>
+    <div class="panel">
+      <div class="letters" id="mashq"></div>
+      <p class="hint" id="mashqHint">Upar kisi harf ko chunein — us ka naam yahan nazar aayega.</p>
+    </div>
+  </section>
 
-  <h2 id="dua">🤲 Masnoon Duain</h2>
-  <div class="dua">
-    <h3>Ilm me Izafe ki Dua</h3>
-    <div class="ar" dir="rtl">رَّبِّ زِدْنِي عِلْمًا</div>
-    <p>Aye mere Rab! Mere ilm me izafa farma.</p>
-    <div class="ref">Surah Ta-Ha, Ayat 114</div>
-  </div>
-  <div class="dua">
-    <h3>Walidain ke Liye Dua</h3>
-    <div class="ar" dir="rtl">رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</div>
-    <p>Aye mere Rab! Mere walidain par raham farma, jese unho ne bachpan me mujhe pala.</p>
-    <div class="ref">Surah Bani Israil, Ayat 24</div>
-  </div>
-  <div class="dua">
-    <h3>Subah Sham Hifazat ki Dua</h3>
-    <div class="ar" dir="rtl">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div>
-    <p>Allah ke naam se, jis ke naam ke sath zameen aur aasman ki koi cheez nuqsan nahi de sakti, aur Woh sunne wala, janne wala hai.</p>
-    <div class="ref">Sunan Abi Dawood, Hadees 5088</div>
-  </div>
+  <section id="dua">
+    <h2 class="sec">Masnoon Duain</h2>
+    <p class="sub">Arabic, Urdu tarjuma aur hawala ke sath.</p>
+    <div class="duas">
+      <div class="dua"><h3>Ilm me Izafe ki Dua</h3><div class="ar" dir="rtl">رَّبِّ زِدْنِي عِلْمًا</div><p>Aye mere Rab! Mere ilm me izafa farma.</p><span class="ref">Surah Ta-Ha, Ayat 114</span></div>
+      <div class="dua"><h3>Walidain ke Liye Dua</h3><div class="ar" dir="rtl">رَّبِّ ارْحَمْهُمَا كَمَا رَبَّيَانِي صَغِيرًا</div><p>Aye mere Rab! Mere walidain par raham farma, jese unho ne bachpan me mujhe pala.</p><span class="ref">Surah Bani Israil, Ayat 24</span></div>
+      <div class="dua"><h3>Subah Sham Hifazat ki Dua</h3><div class="ar" dir="rtl">بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ</div><p>Allah ke naam se, jis ke naam ke sath zameen aur aasman ki koi cheez nuqsan nahi de sakti, aur Woh sunne wala, janne wala hai.</p><span class="ref">Sunan Abi Dawood, Hadees 5088</span></div>
+    </div>
+  </section>
 
-  <a class="cta" href="https://wa.me/923007379385?text=Assalam-o-Alaikum%2C%20Online%20Quran%20Academy%20demo%20app%20ke%20bare%20me%20maloomat%20chahiye.">📲 WhatsApp par Admission Lein</a>
+  <div class="cta">
+    <h2>Admission ke Liye Rabta Karein</h2>
+    <p>Demo app dekhne ke baad asal academy ka naam, courses aur fees aap ke mutabiq lag jayengi.</p>
+    <a class="btn gold" href="https://wa.me/923007379385?text=Assalam-o-Alaikum%2C%20Online%20Quran%20Academy%20demo%20app%20ke%20bare%20me%20maloomat%20chahiye.">WhatsApp par Admission Lein</a>
+  </div>
   <div class="foot">Ye demo app hai — asal academy ka naam, courses aur fees aap ke mutabiq lag jayengi.<br>Developed by Jilan Apps Official · jilanapps.com</div>
 </div>
 
 <nav class="tabs">
-  <a href="#home" class="on"><span>🏠</span>Home</a>
-  <a href="#lessons"><span>🎓</span>Lessons</a>
-  <a href="#madni"><span>📗</span>Madni</a>
-  <a href="#dua"><span>🤲</span>Dua</a>
+  <a href="#home" class="on"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
+  <a href="#courses"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2z"/><path d="M4 19a2 2 0 0 0 2 2h13"/></svg>Courses</a>
+  <a href="#madni"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5c-1.8-1.5-4.2-2-7-2v14c2.8 0 5.2.5 7 2 1.8-1.5 4.2-2 7-2V3c-2.8 0-5.2.5-7 2z"/><path d="M12 5v14"/></svg>Madni</a>
+  <a href="#dua"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3.2-7-6-7-9.6C5 8.4 7 6 9.4 6c1.1 0 2 .5 2.6 1.3C12.6 6.5 13.5 6 14.6 6 17 6 19 8.4 19 11.4c0 3.6-3 6.4-7 9.6z"/></svg>Dua</a>
 </nav>
 <script>
+var mashq=[["بَ","Ba Zabar"],["بِ","Ba Zer"],["بُ","Ba Pesh"],["بَا","Ba Alif"],["تَ","Ta Zabar"],["تِ","Ta Zer"],["تُ","Ta Pesh"],["تَا","Ta Alif"],["بً","Do Zabar"],["بٍ","Do Zer"],["بٌ","Do Pesh"],["بّ","Ba Tashdeed"]];
+var box=document.getElementById('mashq'),hint=document.getElementById('mashqHint');
+mashq.forEach(function(m){
+  var b=document.createElement('button');b.className='letter';b.type='button';
+  b.innerHTML='<span class="ar">'+m[0]+'</span><span class="nm">'+m[1]+'</span>';
+  b.addEventListener('click',function(){
+    box.querySelectorAll('.letter').forEach(function(x){x.classList.remove('sel')});
+    b.classList.add('sel');
+    hint.textContent='Aap ne chuna: '+m[1]+' — is harf ko ustad ke sath dohrayein.';
+  });
+  box.appendChild(b);
+});
 document.querySelectorAll('.tabs a').forEach(function(a){
   a.addEventListener('click',function(){
     document.querySelectorAll('.tabs a').forEach(function(x){x.classList.remove('on')});
